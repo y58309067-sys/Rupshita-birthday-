@@ -1,1 +1,224 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Day for Rupshita</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #493044, #160f1b 75%);
+  color: #fff6ef;
+  font-family: Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 35px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.small {
+  color: #d8a9b9;
+  letter-spacing: 5px;
+  font: 11px Arial, sans-serif;
+  margin-bottom: 28px;
+}
+
+h1 {
+  font-size: clamp(42px, 12vw, 68px);
+  font-weight: normal;
+  font-style: italic;
+  margin-bottom: 20px;
+  color: #ffe2d4;
+}
+
+h2 {
+  font-size: 32px;
+  font-weight: normal;
+  margin-bottom: 20px;
+  color: #f8d9d1;
+}
+
+p {
+  font: 15px/1.9 Arial, sans-serif;
+  color: #e6d3d7;
+  max-width: 340px;
+  margin: 0 auto 25px;
+}
+
+button {
+  background: #e8b8bd;
+  color: #281721;
+  border: none;
+  padding: 15px 28px;
+  border-radius: 30px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.screen {
+  display: none;
+  animation: appear 1s ease;
+}
+
+.screen.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.name {
+  color: #f1b8c3;
+  font-size: 48px;
+  font-style: italic;
+}
+
+.divider {
+  width: 65px;
+  height: 1px;
+  background: #c88e9c;
+  margin: 25px auto;
+}
+
+.letter {
+  max-width: 360px;
+  padding: 28px 23px;
+  background: rgba(255, 238, 228, .07);
+  border: 1px solid rgba(255, 220, 220, .18);
+  border-radius: 8px;
+  text-align: left;
+}
+
+.letter p {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  line-height: 1.9;
+  color: #f3dfe0;
+}
+
+.signature {
+  color: #eab7c0;
+  font-style: italic;
+  font-size: 21px;
+  text-align: right;
+  margin-top: 20px;
+}
+
+footer {
+  margin-top: 45px;
+  color: #a98d9b;
+  font: 10px Arial, sans-serif;
+  letter-spacing: 3px;
+}
+</style>
+</head>
+
+<body>
+
+<section class="page screen active" id="one">
+  <div class="small">A LITTLE SOMETHING FOR YOU</div>
+  <h1>Hey, <span class="name">Rupshita</span></h1>
+  <div class="divider"></div>
+  <p>
+    Today isn't just another date on the calendar.
+    Someone's entire world became a little more interesting on this day.
+  </p>
+  <button onclick="show('two')">I HAVE A SURPRISE FOR YOU</button>
+  <footer>MADE WITH A LITTLE EXTRA EFFORT</footer>
+</section>
+
+<section class="page screen" id="two">
+  <div class="small">BEFORE THE WISH...</div>
+  <h2>One little thing.</h2>
+  <p>
+    The world is full of ordinary days.
+    But some people make ordinary moments feel special.
+    And today, this little corner of the internet belongs to you.
+  </p>
+  <button onclick="show('three')">TELL ME MORE</button>
+</section>
+
+<section class="page screen" id="three">
+  <div class="small">HERE COMES YOUR DAY</div>
+  <h1>Happy Birthday!</h1>
+  <p>
+    May this new chapter bring you unexpected happiness,
+    beautiful memories, genuine people and countless reasons to smile.
+  </p>
+  <div style="font-size:38px; margin:15px;">✦</div>
+  <button onclick="show('four')">THERE'S ONE MORE THING</button>
+</section>
+
+<section class="page screen" id="four">
+  <div class="small">A LITTLE LETTER FOR YOU</div>
+  <h2>Just for Rupshita</h2>
+  <div class="letter">
+    <p>
+      Hey Rupshita,
+      <br><br>
+      I don't know what the coming year has planned for you,
+      but I genuinely hope it turns out to be a beautiful one.
+      <br><br>
+      Keep being yourself. Keep finding reasons to laugh,
+      keep chasing the things that make you happy,
+      and never forget that you deserve good things.
+      <br><br>
+      I hope someday you'll look back at this birthday
+      and remember it with a smile.
+    </p>
+    <div class="signature">With best wishes ♡</div>
+  </div>
+  <button onclick="show('five')">ONE LAST SURPRISE</button>
+</section>
+
+<section class="page screen" id="five">
+  <div class="small">AND FINALLY...</div>
+  <h1 style="font-size:42px;">Your day. Your story.</h1>
+  <div class="divider"></div>
+  <p>
+    Don't let anyone make you feel ordinary.
+    You have your own story, your own magic,
+    and a whole new year waiting for you.
+  </p>
+  <h2 style="font-size:25px;">Stay wonderfully you, Rupshita.</h2>
+  <div style="font-size:32px; margin:20px;">♡</div>
+  <footer>HAPPY BIRTHDAY · ALWAYS KEEP SMILING</footer>
+</section>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.screen').forEach(function(screen) {
+    screen.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+
+</body>
+</html>
