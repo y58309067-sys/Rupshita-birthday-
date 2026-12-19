@@ -1,223 +1,652 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Day for Rupshita</title>
+<title>For Rupshita | A Little World of Her Own</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --pink: #efb8c6;
+  --cream: #fff0e9;
+  --muted: #d3b7c0;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html { scroll-behavior: smooth; }
+
 body {
-  min-height: 100vh;
-  background: radial-gradient(ellipse at top, #493044, #160f1b 75%);
-  color: #fff6ef;
-  font-family: Georgia, serif;
-  text-align: center;
+  background: #100d15;
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
   overflow-x: hidden;
 }
 
-.page {
-  min-height: 100vh;
-  padding: 35px 22px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.small {
-  color: #d8a9b9;
-  letter-spacing: 5px;
-  font: 11px Arial, sans-serif;
-  margin-bottom: 28px;
-}
-
-h1 {
-  font-size: clamp(42px, 12vw, 68px);
-  font-weight: normal;
-  font-style: italic;
-  margin-bottom: 20px;
-  color: #ffe2d4;
-}
-
-h2 {
-  font-size: 32px;
-  font-weight: normal;
-  margin-bottom: 20px;
-  color: #f8d9d1;
-}
-
-p {
-  font: 15px/1.9 Arial, sans-serif;
-  color: #e6d3d7;
-  max-width: 340px;
-  margin: 0 auto 25px;
-}
-
 button {
-  background: #e8b8bd;
-  color: #281721;
-  border: none;
-  padding: 15px 28px;
-  border-radius: 30px;
-  font-size: 13px;
-  letter-spacing: 1px;
+  font-family: inherit;
   cursor: pointer;
-  margin-top: 15px;
-}
-
-button:active {
-  transform: scale(.96);
 }
 
 .screen {
   display: none;
-  animation: appear 1s ease;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 55px 22px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
 }
 
 .screen.active {
   display: flex;
+  animation: screenIn 1s ease both;
 }
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes screenIn {
+  from {opacity:0; transform:translateY(15px);}
+  to {opacity:1; transform:translateY(0);}
 }
 
-.name {
-  color: #f1b8c3;
-  font-size: 48px;
-  font-style: italic;
+#opening {
+  background:
+    radial-gradient(ellipse at 50% 40%, #593044 0%, #261522 43%, #100d15 85%);
+}
+
+#opening::before,
+#birthday::before {
+  content:"";
+  position:absolute;
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  background:#e8a4bb;
+  filter:blur(130px);
+  opacity:.18;
+  animation:glow 6s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {transform:scale(.8);opacity:.12;}
+  to {transform:scale(1.3);opacity:.28;}
+}
+
+.eyebrow {
+  font-size:10px;
+  letter-spacing:5px;
+  color:#dca9b9;
+  margin-bottom:28px;
+}
+
+h1,h2,h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-weight:400;
+}
+
+.hero-title {
+  font-size:clamp(52px,13vw,82px);
+  line-height:1;
+  color:#fff0e9;
+  font-style:italic;
+  text-shadow:0 0 35px #e5a3bb44;
+}
+
+.hero-title span {color:#efb6c5;}
+
+.subtitle {
+  max-width:330px;
+  font-size:14px;
+  line-height:2;
+  color:var(--muted);
+  margin:27px auto 30px;
+}
+
+.btn {
+  border:1px solid #e5afbd;
+  background:linear-gradient(120deg,#f1c6cb,#d89eae);
+  color:#291722;
+  padding:15px 28px;
+  border-radius:40px;
+  font-size:11px;
+  letter-spacing:2px;
+  transition:.3s;
+  box-shadow:0 5px 35px #d78fa333;
+}
+
+.btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 8px 35px #e9a9c755;
+}
+
+.secondary {
+  background:transparent;
+  border:1px solid #bd8c9c;
+  color:#f3dce3;
+  margin-top:12px;
+}
+
+.rose {
+  font-size:32px;
+  margin:22px;
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% {transform:translateY(0) rotate(-5deg);}
+  50% {transform:translateY(-13px) rotate(5deg);}
 }
 
 .divider {
-  width: 65px;
-  height: 1px;
-  background: #c88e9c;
-  margin: 25px auto;
+  width:55px;
+  height:1px;
+  background:#dca7b8;
+  margin:25px auto;
 }
 
-.letter {
-  max-width: 360px;
-  padding: 28px 23px;
-  background: rgba(255, 238, 228, .07);
-  border: 1px solid rgba(255, 220, 220, .18);
-  border-radius: 8px;
-  text-align: left;
+.content {
+  width:100%;
+  max-width:430px;
+  position:relative;
+  z-index:2;
 }
 
-.letter p {
-  font-family: Georgia, serif;
-  font-size: 16px;
-  line-height: 1.9;
-  color: #f3dfe0;
+.section-title {
+  font-size:clamp(38px,10vw,54px);
+  color:#ffe4df;
+  line-height:1.12;
+  margin-bottom:23px;
 }
 
-.signature {
-  color: #eab7c0;
-  font-style: italic;
-  font-size: 21px;
-  text-align: right;
-  margin-top: 20px;
+.text {
+  font-size:14px;
+  line-height:2;
+  color:#ddc9d0;
+  margin:0 auto 22px;
+}
+
+#intro {
+  background:linear-gradient(160deg,#20121e,#382032,#17101b);
+}
+
+#birthday {
+  background:
+    radial-gradient(ellipse at 50% 30%,#694052,#281725 55%,#100d15);
+}
+
+#birthday .section-title {
+  font-size:clamp(55px,14vw,83px);
+  font-style:italic;
+}
+
+#apology {
+  background:linear-gradient(160deg,#21141d,#34212d,#17101a);
+}
+
+#letter {
+  background:linear-gradient(160deg,#32202b,#211622,#120e17);
+}
+
+#ending {
+  background:radial-gradient(ellipse at center,#573046,#241522 55%,#100d15);
+}
+
+.paper {
+  background:linear-gradient(145deg,#fff0e7,#f1d8d7);
+  color:#573343;
+  border-radius:5px;
+  padding:28px 23px;
+  text-align:left;
+  box-shadow:0 15px 60px #0005;
+  position:relative;
+}
+
+.paper::before {
+  content:"";
+  position:absolute;
+  inset:7px;
+  border:1px solid #cda3a5;
+  pointer-events:none;
+}
+
+.paper p {
+  position:relative;
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;
+  line-height:1.75;
+  color:#684655;
+  margin-bottom:17px;
+}
+
+.paper h3 {
+  position:relative;
+  font-size:30px;
+  margin-bottom:20px;
+  font-style:italic;
+  color:#8e5367;
+}
+
+.sign {
+  text-align:right;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:23px;
+  color:#995c73;
+}
+
+.mini {
+  color:#d9a8b8;
+  font-size:11px;
+  letter-spacing:3px;
+  margin-bottom:20px;
 }
 
 footer {
-  margin-top: 45px;
-  color: #a98d9b;
-  font: 10px Arial, sans-serif;
-  letter-spacing: 3px;
+  font-size:9px;
+  letter-spacing:3px;
+  color:#a68b9a;
+  margin-top:40px;
+}
+
+.petal {
+  position:fixed;
+  top:-30px;
+  z-index:5;
+  pointer-events:none;
+  color:#e9aabd;
+  opacity:.6;
+  animation:fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform:translateY(110vh) rotate(650deg);
+    opacity:0;
+  }
+}
+
+.star {
+  position:fixed;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:#ffe6df;
+  box-shadow:0 0 9px #fff;
+  opacity:.5;
+  pointer-events:none;
+  animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  to {opacity:.12; transform:scale(.5);}
+}
+
+.hidden-message {
+  display:none;
+  margin-top:24px;
+  padding:20px;
+  border:1px solid #b98598;
+  border-radius:8px;
+  color:#f3dce2;
+  font-family:'Cormorant Garamond',serif;
+  font-size:21px;
+  line-height:1.7;
+  animation:screenIn .8s ease;
+}
+
+.hidden-message.show {display:block;}
+
+.navline {
+  display:flex;
+  gap:7px;
+  justify-content:center;
+  margin-top:30px;
+}
+
+.dot {
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#806171;
+}
+
+.dot.on {background:#f0b8c7;}
+
+@media(min-width:600px) {
+  .screen {padding:70px;}
+  .paper {padding:38px;}
 }
 </style>
 </head>
 
 <body>
 
-<section class="page screen active" id="one">
-  <div class="small">A LITTLE SOMETHING FOR YOU</div>
-  <h1>Hey, <span class="name">Rupshita</span></h1>
-  <div class="divider"></div>
-  <p>
-    Today isn't just another date on the calendar.
-    Someone's entire world became a little more interesting on this day.
-  </p>
-  <button onclick="show('two')">I HAVE A SURPRISE FOR YOU</button>
-  <footer>MADE WITH A LITTLE EXTRA EFFORT</footer>
-</section>
+<!-- OPENING -->
 
-<section class="page screen" id="two">
-  <div class="small">BEFORE THE WISH...</div>
-  <h2>One little thing.</h2>
-  <p>
-    The world is full of ordinary days.
-    But some people make ordinary moments feel special.
-    And today, this little corner of the internet belongs to you.
-  </p>
-  <button onclick="show('three')">TELL ME MORE</button>
-</section>
-
-<section class="page screen" id="three">
-  <div class="small">HERE COMES YOUR DAY</div>
-  <h1>Happy Birthday!</h1>
-  <p>
-    May this new chapter bring you unexpected happiness,
-    beautiful memories, genuine people and countless reasons to smile.
-  </p>
-  <div style="font-size:38px; margin:15px;">✦</div>
-  <button onclick="show('four')">THERE'S ONE MORE THING</button>
-</section>
-
-<section class="page screen" id="four">
-  <div class="small">A LITTLE LETTER FOR YOU</div>
-  <h2>Just for Rupshita</h2>
-  <div class="letter">
-    <p>
-      Hey Rupshita,
-      <br><br>
-      I don't know what the coming year has planned for you,
-      but I genuinely hope it turns out to be a beautiful one.
-      <br><br>
-      Keep being yourself. Keep finding reasons to laugh,
-      keep chasing the things that make you happy,
-      and never forget that you deserve good things.
-      <br><br>
-      I hope someday you'll look back at this birthday
-      and remember it with a smile.
+<section class="screen active" id="opening">
+  <div class="content">
+    <div class="eyebrow">A LITTLE WORLD MADE FOR YOU</div>
+    <div class="rose">🌹</div>
+    <h1 class="hero-title">Dear<br><span>Rupshita</span></h1>
+    <div class="divider"></div>
+    <p class="subtitle">
+      Some days deserve more than a simple greeting.
+      And some people deserve a little more effort.
+      So, here's something I made just for you.
     </p>
-    <div class="signature">With best wishes ♡</div>
+    <button class="btn" onclick="go('intro')">ENTER YOUR LITTLE WORLD ✦</button>
+    <footer>MADE WITH THOUGHT & CARE</footer>
   </div>
-  <button onclick="show('five')">ONE LAST SURPRISE</button>
 </section>
 
-<section class="page screen" id="five">
-  <div class="small">AND FINALLY...</div>
-  <h1 style="font-size:42px;">Your day. Your story.</h1>
-  <div class="divider"></div>
-  <p>
-    Don't let anyone make you feel ordinary.
-    You have your own story, your own magic,
-    and a whole new year waiting for you.
-  </p>
-  <h2 style="font-size:25px;">Stay wonderfully you, Rupshita.</h2>
-  <div style="font-size:32px; margin:20px;">♡</div>
-  <footer>HAPPY BIRTHDAY · ALWAYS KEEP SMILING</footer>
+<!-- INTRODUCTION -->
+
+<section class="screen" id="intro">
+  <div class="content">
+    <div class="mini">BEFORE WE BEGIN</div>
+    <h2 class="section-title">Today is all about you.</h2>
+    <div class="divider"></div>
+    <p class="text">
+      You know, birthdays come around every year.
+      There are wishes, notifications, cakes and celebrations.
+      But sometimes, in the middle of all that noise,
+      we forget to tell someone how much we genuinely
+      wish good things for them.
+    </p>
+    <p class="text">
+      So I didn't want this to be just another
+      message that you read and forget.
+      I wanted to make something you could explore,
+      something with a little thought behind every page.
+    </p>
+    <button class="btn" onclick="go('birthday')">LET'S CELEBRATE YOU ✦</button>
+  </div>
+</section>
+
+<!-- BIRTHDAY -->
+
+<section class="screen" id="birthday">
+  <div class="content">
+    <div class="mini">THE DAY HAS ARRIVED</div>
+    <div class="rose">✨ 🌷 ✨</div>
+    <h1 class="section-title">Happy Birthday,<br>Rupshita!</h1>
+    <div class="divider"></div>
+    <p class="text">
+      I hope this new chapter of your life brings
+      you happiness that doesn't need a reason,
+      laughter that comes from the heart,
+      and people who make you feel appreciated
+      without you having to ask for it.
+    </p>
+    <p class="text">
+      May you discover new things, achieve things
+      you've quietly wished for, and collect memories
+      that you'll smile about years from now.
+    </p>
+    <p class="text">
+      And whenever life gets a little difficult,
+      I hope you remember that a difficult day
+      doesn't mean a difficult life.
+      There are still beautiful chapters ahead.
+    </p>
+    <button class="btn" onclick="go('apology')">THERE'S SOMETHING I OWE YOU</button>
+  </div>
+</section>
+
+<!-- APOLOGY -->
+
+<section class="screen" id="apology">
+  <div class="content">
+    <div class="mini">SOMETHING I SHOULD HAVE SAID</div>
+    <h2 class="section-title">If I could take back a few words...</h2>
+    <div class="divider"></div>
+
+    <div class="paper">
+      <h3>I'm genuinely sorry.</h3>
+
+      <p>
+        There's something I've been wanting to tell you,
+        and honestly, I don't know if I'll ever find
+        the perfect words for it.
+      </p>
+
+      <p>
+        I'm sorry for trying to force you to change
+        just because I thought you should be different.
+        I'm sorry for the horrible things I said
+        when I should have tried to understand you instead.
+      </p>
+
+      <p>
+        Maybe a part of me was genuinely worried about you.
+        I felt that some people weren't treating you
+        the way you deserved, and I hated seeing you
+        being taken for granted.
+      </p>
+
+      <p>
+        I didn't want people to use your kindness
+        or take advantage of the way you are.
+      </p>
+
+      <p>
+        But somewhere along the way,
+        I let my concern turn into control.
+      </p>
+
+      <p>
+        Instead of standing beside you and helping you
+        understand what I was worried about,
+        I started telling you how to live,
+        how to behave and how to change.
+      </p>
+
+      <p>
+        I thought I was protecting you,
+        but I failed to realise that you had
+        your own choices to make.
+      </p>
+
+      <p>
+        I had no right to make you feel like
+        being yourself wasn't enough.
+        You shouldn't have had to change your personality,
+        your choices or the way you are
+        just to meet my expectations.
+      </p>
+
+      <p>
+        Maybe I was so caught up in what I wanted
+        you to become that I forgot to appreciate
+        who you already were.
+      </p>
+
+      <p>
+        I could have expressed my concerns without hurting you.
+        I could have listened instead of judging.
+        I could have understood instead of forcing.
+      </p>
+
+      <p>
+        I'm not writing this to make excuses
+        or to ask you to forget everything.
+        I understand that an apology cannot erase
+        what happened, and you don't owe me
+        forgiveness just because I'm saying sorry.
+      </p>
+
+      <p>
+        I just want you to know that I'm genuinely
+        sorry for hurting you.
+      </p>
+
+      <p>
+        You never needed to become someone else
+        to deserve respect from me.
+      </p>
+
+      <p>
+        I should have accepted you as you were,
+        and I'm sorry I failed to do that.
+      </p>
+
+      <p>
+        If there's one thing I want to do differently
+        from now on, it's to respect your choices
+        even when I don't agree with them.
+      </p>
+
+      <div class="sign">I'm sorry. ♡</div>
+    </div>
+
+    <button class="btn" onclick="go('letter')">ONE MORE THING...</button>
+  </div>
+</section>
+
+<!-- FRIENDSHIP LETTER -->
+
+<section class="screen" id="letter">
+  <div class="content">
+    <div class="mini">A FEW WORDS FROM THE HEART</div>
+    <h2 class="section-title">A little wish for you.</h2>
+    <div class="divider"></div>
+
+    <div class="paper">
+      <h3>Dear Rupshita,</h3>
+
+      <p>
+        I don't know exactly what the future holds,
+        and I can't promise that every day will be perfect.
+        But I genuinely hope the coming days are kind to you.
+      </p>
+
+      <p>
+        I hope you never feel that you have to become
+        someone else to be accepted.
+        I hope you find people who appreciate your presence,
+        respect your boundaries and celebrate your happiness.
+      </p>
+
+      <p>
+        Keep your individuality.
+        Keep the little things that make you who you are.
+        Don't let the opinions of the world
+        make you forget your own worth.
+      </p>
+
+      <p>
+        I hope you laugh a little louder,
+        worry a little less, try new things,
+        and give yourself permission to enjoy life.
+      </p>
+
+      <p>
+        And even if we don't always agree on everything,
+        I hope there's always room for mutual respect
+        and understanding.
+      </p>
+
+      <p>
+        Thank you for being a part of my year.
+        Whatever this next chapter brings,
+        I wish nothing but good things for you.
+      </p>
+
+      <div class="sign">Take care, always. ♡</div>
+    </div>
+
+    <button class="btn" onclick="go('ending')">OPEN YOUR LAST SURPRISE</button>
+  </div>
+</section>
+
+<!-- ENDING -->
+
+<section class="screen" id="ending">
+  <div class="content">
+    <div class="mini">AND BEFORE YOU GO...</div>
+    <div class="rose">🌙</div>
+    <h1 class="hero-title" style="font-size:55px">
+      Stay<br><span>wonderful.</span>
+    </h1>
+    <div class="divider"></div>
+
+    <p class="text">
+      One last thing.
+      You don't have to be perfect.
+      You don't have to have everything figured out.
+      You just have to keep being yourself
+      and keep moving towards the life you want.
+    </p>
+
+    <p class="text">
+      I hope this little corner of the internet
+      made you smile, even if just for a moment.
+    </p>
+
+    <button class="btn" onclick="reveal()">ONE LAST LITTLE MESSAGE ♡</button>
+
+    <div class="hidden-message" id="secret">
+      If you ever revisit this page,
+      I hope it reminds you that your birthday
+      was worth celebrating, your happiness
+      was worth wishing for, and you deserve
+      good things — today and every day. 🌷
+    </div>
+
+    <footer>HAPPY BIRTHDAY, RUPSHITA · MADE WITH CARE</footer>
+    <button class="btn secondary" onclick="go('opening')">REVISIT THE BEGINNING</button>
+  </div>
 </section>
 
 <script>
-function show(id) {
-  document.querySelectorAll('.screen').forEach(function(screen) {
-    screen.classList.remove('active');
+function go(id) {
+  document.querySelectorAll('.screen').forEach(s => {
+    s.classList.remove('active');
   });
 
   document.getElementById(id).classList.add('active');
-  window.scrollTo({top: 0, behavior: 'smooth'});
+
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  document.getElementById('secret').classList.remove('show');
 }
+
+function reveal() {
+  document.getElementById('secret').classList.add('show');
+}
+
+function makePetal() {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = Math.random() > .5 ? '✿' : '❀';
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.fontSize = (12 + Math.random() * 13) + 'px';
+  p.style.animationDuration = (7 + Math.random() * 7) + 's';
+  document.body.appendChild(p);
+  setTimeout(() => p.remove(), 15000);
+}
+
+function makeStar() {
+  const s = document.createElement('div');
+  s.className = 'star';
+  s.style.left = Math.random() * 100 + 'vw';
+  s.style.top = Math.random() * 100 + 'vh';
+  s.style.animationDelay = Math.random() * 3 + 's';
+  document.body.appendChild(s);
+}
+
+for(let i=0;i<24;i++) makeStar();
+
+setInterval(makePetal, 900);
 </script>
 
 </body>
